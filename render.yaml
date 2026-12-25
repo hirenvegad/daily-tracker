@@ -1,0 +1,15 @@
+# Render blueprint: one web service from this repo's Dockerfile. Secrets are set in the dashboard.
+services:
+  - type: web
+    name: hiren-daily-tracker
+    runtime: docker
+    region: singapore
+    plan: free # free sleeps after 15 min idle (first open ~1 min); starter ($7) never sleeps
+    healthCheckPath: /api/health
+    envVars:
+      - key: TRACKER_DATABASE_URL # Supabase connection string (session pooler, port 5432)
+        sync: false
+      - key: TRACKER_SECRET_KEY # same value as on Fly, so logins on the phone stay valid
+        sync: false
+      - key: TRACKER_CORS_ORIGINS
+        value: capacitor://localhost,http://localhost,https://localhost
